@@ -14,5 +14,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY gated_outreach ./gated_outreach
 COPY data ./data
 
+# Run as an unprivileged user; it only needs to write its database and run state.
+RUN useradd --create-home --uid 10001 outreach && chown -R outreach /app
+USER outreach
+
 ENTRYPOINT ["python", "-m", "gated_outreach"]
 CMD ["status"]

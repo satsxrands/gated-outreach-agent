@@ -28,16 +28,27 @@ CHECKPOINT_DIR = Path("runs")
 MAX_RUN_AGE = timedelta(days=7)   # send_checks.MAX_RUN_AGE: an older run never sends
 
 
+_RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
+
+
+def safe_run_id(run_id: str) -> str:
+    """A run id becomes part of local paths and store names, so it may hold only letters,
+    digits, dot, dash and underscore, must not start with a dot and cannot contain '..'."""
+    if not isinstance(run_id, str) or not _RUN_ID.fullmatch(run_id) or ".." in run_id:
+        raise ValueError(f"invalid run id: {run_id!r}")
+    return run_id
+
+
 def checkpoint_object(run_id: str) -> str:
-    return f"runs/{run_id}/checkpoints.db"
+    return f"runs/{safe_run_id(run_id)}/checkpoints.db"
 
 
 def decisions_object(run_id: str) -> str:
-    return f"runs/{run_id}/decisions.json"
+    return f"runs/{safe_run_id(run_id)}/decisions.json"
 
 
 def lock_object(run_id: str) -> str:
-    return f"locks/{run_id}"
+    return f"locks/{safe_run_id(run_id)}"
 
 
 def thread(run_id: str) -> dict:
@@ -45,7 +56,7 @@ def thread(run_id: str) -> dict:
 
 
 def local_checkpoint(run_id: str) -> Path:
-    return CHECKPOINT_DIR / f"{run_id}.db"
+    return CHECKPOINT_DIR / f"{safe_run_id(run_id)}.db"
 
 
 def default_run_id(campaign: str, now: datetime, *, dry_run: bool = False, test: bool = False) -> str:
@@ -115,7 +126,7 @@ def _snapshot(conn: sqlite3.Connection, run_id: str) -> Path:
     """SqliteSaver runs SQLite in WAL mode, so recent checkpoints live in the -wal file and
     a plain copy of the .db holds none of them. The backup API writes one self-contained
     database that includes the WAL."""
-    snap = CHECKPOINT_DIR / f"{run_id}.snapshot.db"
+    snap = CHECKPOINT_DIR / f"{safe_run_id(run_id)}.snapshot.db"
     clear_local(snap)
     with closing(sqlite3.connect(str(snap))) as dst:
         conn.backup(dst)
@@ -211,7 +222,7 @@ def review_run(run_id: str, *, store, now: Callable[[], datetime], ingest: Calla
     "y" or anything else for each draft, and a person can only approve what they read: the
     send step still re-checks the text.
     """
-    path = CHECKPOINT_DIR / f"review-{run_id}.db"
+    path = CHECKPOINT_DIR / f"review-{safe_run_id(run_id)}.db"
     clear_local(path)
     if store.pull(checkpoint_object(run_id), path) == 0:
         print(f"[runner] review: no checkpoint for {run_id}")

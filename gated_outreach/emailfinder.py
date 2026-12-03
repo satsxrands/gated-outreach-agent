@@ -9,7 +9,7 @@ because a web designer's credit address is often listed first.
 import re
 from typing import Callable
 
-import requests
+from .safe_fetch import safe_get
 
 PATHS = ["", "/contact", "/contact-us", "/about"]
 _MAILTO = re.compile(r"mailto:([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})")
@@ -47,7 +47,7 @@ def extract_emails(html: str) -> list:
     return list(dict.fromkeys(found))
 
 
-def find_contact_email(website: str, own_domain_only: bool = False, get: Callable = requests.get) -> str:
+def find_contact_email(website: str, own_domain_only: bool = False, get: Callable = safe_get) -> str:
     """The best contact address found on the website, or "" when there is none."""
     if not website:
         return ""
