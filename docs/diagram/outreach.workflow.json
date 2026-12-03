@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Google Maps to Outreach Email",
+    "quality_profile": "showcase",
+    "viewBox": [
+      720,
+      600
+    ]
+  },
+  "lanes": [
+    {
+      "id": "find",
+      "label": "Find"
+    },
+    {
+      "id": "qualify",
+      "label": "Qualify"
+    },
+    {
+      "id": "write",
+      "label": "Write + check"
+    },
+    {
+      "id": "send",
+      "label": "Send"
+    }
+  ],
+  "phases": [
+    {
+      "id": "p_build",
+      "label": "Weekly scheduled job",
+      "fromCol": 0,
+      "toCol": 3
+    },
+    {
+      "id": "p_gate",
+      "label": "Gated send",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "queries",
+    "places",
+    "score",
+    "finder",
+    "draft",
+    "gate",
+    "resend"
+  ],
+  "nodes": [
+    {
+      "id": "queries",
+      "lane": "find",
+      "col": 0,
+      "type": "external",
+      "label": "Targets",
+      "sublabel": "trades x suburbs"
+    },
+    {
+      "id": "places",
+      "lane": "find",
+      "col": 1,
+      "type": "cloud",
+      "label": "Maps API",
+      "sublabel": "Google Places"
+    },
+    {
+      "id": "score",
+      "lane": "qualify",
+      "col": 2,
+      "type": "backend",
+      "label": "Score",
+      "sublabel": "no site, few reviews"
+    },
+    {
+      "id": "finder",
+      "lane": "qualify",
+      "col": 3,
+      "type": "backend",
+      "label": "Emails",
+      "sublabel": "site, /contact, mailto"
+    },
+    {
+      "id": "tenders",
+      "lane": "write",
+      "col": 2,
+      "type": "database",
+      "label": "Enricher",
+      "sublabel": "optional facts"
+    },
+    {
+      "id": "draft",
+      "lane": "write",
+      "col": 3,
+      "type": "backend",
+      "label": "Claude",
+      "sublabel": "Haiku, middle only"
+    },
+    {
+      "id": "gate",
+      "lane": "write",
+      "col": 5,
+      "type": "security",
+      "label": "Gate",
+      "sublabel": "any doubt = reject"
+    },
+    {
+      "id": "resend",
+      "lane": "send",
+      "col": 5,
+      "type": "cloud",
+      "label": "Resend",
+      "sublabel": "Monday 06:00"
+    },
+    {
+      "id": "replies",
+      "lane": "send",
+      "col": 3,
+      "type": "backend",
+      "label": "Replies",
+      "sublabel": "STOP = suppressed"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_q_p",
+      "from": "queries",
+      "to": "places"
+    },
+    {
+      "id": "e_p_s",
+      "from": "places",
+      "to": "score"
+    },
+    {
+      "id": "e_s_f",
+      "from": "score",
+      "to": "finder"
+    },
+    {
+      "id": "e_f_d",
+      "from": "finder",
+      "to": "draft",
+      "label": "has email",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "drop"
+    },
+    {
+      "id": "e_t_d",
+      "from": "tenders",
+      "to": "draft",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e_d_g",
+      "from": "draft",
+      "to": "gate"
+    },
+    {
+      "id": "e_g_s",
+      "from": "gate",
+      "to": "resend",
+      "label": "approved",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "drop"
+    },
+    {
+      "id": "e_s_rep",
+      "from": "resend",
+      "to": "replies",
+      "label": "replies",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Rules code enforces",
+      "items": [
+        "Greeting, sign-off, opt-out line inserted by code",
+        "Guard re-runs on the final text before each send",
+        "Unchecked or flagged draft = rejected, never sent",
+        "STOP suppressed everywhere; runs over 7 days never send"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Stack",
+      "items": [
+        "Python + LangGraph, one checkpoint per email",
+        "Google Places cached in SQLite",
+        "Claude Haiku writes drafts, Resend sends",
+        "200+ offline tests, adversarial eval sets"
+      ]
+    }
+  ]
+}
