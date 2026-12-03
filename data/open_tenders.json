@@ -1,0 +1,9 @@
+[
+  {"id": "OT-1001", "title": "Repaint of community hall interior", "buyer": "Example City Council", "value": 18500, "closes": "2035-03-14", "categories": ["Painter"]},
+  {"id": "OT-1002", "title": "Boiler room pipework replacement", "buyer": "Example Housing Trust", "value": 42000, "closes": "2035-03-28", "categories": ["Plumber"]},
+  {"id": "OT-1003", "title": "Emergency lighting inspection programme", "buyer": "Example County Schools", "value": 12750, "closes": "2035-04-02", "categories": ["Electrician"]},
+  {"id": "OT-1004", "title": "Outdoor sports pavilion repainting", "buyer": "Example Parks Department", "value": 9800, "closes": "2035-04-09", "categories": ["Painter"]},
+  {"id": "OT-1005", "title": "Rewire of library annexe", "buyer": "Example City Council", "value": 36400, "closes": "2035-04-20", "categories": ["Electrician"]},
+  {"id": "OT-1006", "title": "Notice of cancelled drainage works", "buyer": "Example Water Board", "value": 0, "closes": "2035-04-22", "categories": ["Plumber"]},
+  {"id": "OT-1007", "title": "XJ4", "buyer": "Example Water Board", "value": 5000, "closes": "2035-04-25", "categories": ["Plumber"]}
+]
