@@ -49,6 +49,8 @@ A prompt line is a request. These are controls:
 | Opt-outs are suppressed globally, exactly once, in one transaction with their processed marker; an old STOP cannot undo a newer opt-in | `tracker.apply_stop` | `test_replies.py`, `test_tracker.py` |
 | An unreadable or unavailable classifier raises; it never answers "OTHER" and lets a send go ahead | `replies.classify_reply` | `test_replies.py` |
 | No dash reaches a recipient | `no_dash.no_dash` at send time | `test_no_dash.py` |
+| Website URLs from listings are untrusted: http(s) only, public addresses only on every redirect hop, bodies capped at 1 MB | `safe_fetch.safe_get` | `test_safe_fetch.py` |
+| Run ids are checked before they become file paths | `runner.safe_run_id` | `test_safe_fetch.py` |
 | Three consecutive send failures abort the run | `send_graph.send_one` | `test_send_graph.py` |
 | A dry run can never be resumed live, and a live run can never be resumed dry | `runner.resume_guard` | `test_runner.py` |
 

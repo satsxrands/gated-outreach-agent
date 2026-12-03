@@ -6,7 +6,8 @@ fixed phrases written here, never scraped text, so they are safe to put in a pro
 from concurrent.futures import ThreadPoolExecutor
 from typing import List, Optional, Tuple
 
-import requests
+
+from .safe_fetch import safe_get
 
 # The only gap phrases a lead may carry into a prompt (see writer.build_prompt).
 KNOWN_GAPS = {"no website", "website could not be found", "no online booking",
@@ -15,7 +16,7 @@ KNOWN_GAPS = {"no website", "website could not be found", "no online booking",
 BOOKING_KEYWORDS = ["book online", "book appointment", "online booking", "schedule", "calendly"]
 
 
-def check_website(url: Optional[str], get=requests.get) -> Tuple[str, bool]:
+def check_website(url: Optional[str], get=safe_get) -> Tuple[str, bool]:
     """One HTTP fetch. Returns (web_status, has_booking), web_status 'none' | 'down' | 'live'."""
     if not url:
         return "none", False
@@ -68,7 +69,7 @@ def score_place(place: dict, web_status: str = "none", has_booking: bool = False
     }
 
 
-def analyze_places(places: List[dict], min_score: int = 30, get=requests.get) -> List[dict]:
+def analyze_places(places: List[dict], min_score: int = 30, get=safe_get) -> List[dict]:
     """Check every website concurrently, score, keep leads at or above `min_score`,
     best first."""
     def fetch(place):
