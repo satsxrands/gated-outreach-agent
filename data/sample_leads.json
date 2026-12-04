@@ -1,0 +1,144 @@
+[
+ {
+  "id": "sample-001",
+  "displayName": {
+   "text": "Example Pipeworks Bristol"
+  },
+  "formattedAddress": "1 Example Street, Bristol",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 3,
+  "rating": 4.6,
+  "_category": "Plumber",
+  "_suburb": "Bristol"
+ },
+ {
+  "id": "sample-002",
+  "displayName": {
+   "text": "Example Leak & Drain Co"
+  },
+  "formattedAddress": "2 Example Street, Cardiff",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 12,
+  "rating": 4.2,
+  "_category": "Plumber",
+  "_suburb": "Cardiff",
+  "websiteUri": "https://leak-drain.example.invalid/",
+  "nationalPhoneNumber": "029 0000 0101"
+ },
+ {
+  "id": "sample-003",
+  "displayName": {
+   "text": "Example Boiler Fix"
+  },
+  "formattedAddress": "3 Example Street, Leeds",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 48,
+  "rating": 4.8,
+  "_category": "Plumber",
+  "_suburb": "Leeds",
+  "websiteUri": "https://www.example.com/boiler-fix",
+  "nationalPhoneNumber": "0113 000 0102"
+ },
+ {
+  "id": "sample-004",
+  "displayName": {
+   "text": "Example Sparks Electrical"
+  },
+  "formattedAddress": "4 Example Street, Bristol",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 0,
+  "rating": 0,
+  "_category": "Electrician",
+  "_suburb": "Bristol"
+ },
+ {
+  "id": "sample-005",
+  "displayName": {
+   "text": "Example Rewire Cardiff"
+  },
+  "formattedAddress": "5 Example Street, Cardiff",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 7,
+  "rating": 4.9,
+  "_category": "Electrician",
+  "_suburb": "Cardiff",
+  "websiteUri": "https://rewire.example.invalid/",
+  "nationalPhoneNumber": "029 0000 0103"
+ },
+ {
+  "id": "sample-006",
+  "displayName": {
+   "text": "Example Fuse Box Services"
+  },
+  "formattedAddress": "6 Example Street, Leeds",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 22,
+  "rating": 4.4,
+  "_category": "Electrician",
+  "_suburb": "Leeds",
+  "nationalPhoneNumber": "0113 000 0104"
+ },
+ {
+  "id": "sample-007",
+  "displayName": {
+   "text": "Example Brush & Roller"
+  },
+  "formattedAddress": "7 Example Street, Bristol",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 5,
+  "rating": 5.0,
+  "_category": "Painter",
+  "_suburb": "Bristol",
+  "websiteUri": "https://brush-roller.example.invalid/"
+ },
+ {
+  "id": "sample-008",
+  "displayName": {
+   "text": "Example Heritage Decorators"
+  },
+  "formattedAddress": "8 Example Street, Cardiff",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 15,
+  "rating": 4.7,
+  "_category": "Painter",
+  "_suburb": "Cardiff",
+  "nationalPhoneNumber": "029 0000 0105"
+ },
+ {
+  "id": "sample-009",
+  "displayName": {
+   "text": "Example Fresh Coat Leeds"
+  },
+  "formattedAddress": "9 Example Street, Leeds",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 2,
+  "rating": 3.9,
+  "_category": "Painter",
+  "_suburb": "Leeds",
+  "websiteUri": "https://www.example.com/fresh-coat",
+  "nationalPhoneNumber": "0113 000 0106"
+ },
+ {
+  "id": "sample-010",
+  "displayName": {
+   "text": "Example Old Mill Plumbing"
+  },
+  "formattedAddress": "10 Example Street, Leeds",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 9,
+  "rating": 4.1,
+  "_category": "Plumber",
+  "_suburb": "Leeds"
+ },
+ {
+  "id": "sample-011",
+  "displayName": {
+   "text": "Example Closed Plumbing"
+  },
+  "formattedAddress": "11 Example Street, Bristol",
+  "businessStatus": "CLOSED_PERMANENTLY",
+  "userRatingCount": 1,
+  "_category": "Plumber",
+  "_suburb": "Bristol"
+ }
+]

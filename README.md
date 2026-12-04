@@ -94,6 +94,19 @@ python -m gated_outreach status
 A weekly schedule is two cron lines: `run` on Friday, `resume latest` on Monday at 06:00 after you
 have reviewed over the weekend. Run ids look like `studio-2030-01-04`; `-dry` and `-test` suffixes are added for you.
 
+### Try it on the sample leads
+
+`data/sample_leads.json` holds 11 synthetic businesses (every name contains "Example", every website
+is on a reserved `.invalid` or `example.com` domain, no email addresses). Scout and score them with no
+Google key:
+
+```bash
+python -m gated_outreach scout --places-file data/sample_leads.json
+python -m gated_outreach status
+```
+
+Pass your own Places-shaped export the same way. Keep real lead data out of the repo.
+
 ### Dry run is the default
 
 Nothing is sent unless `DRY_RUN=0`. In a dry run the email is printed, no lead is marked as
@@ -169,7 +182,15 @@ gated_outreach/
   no_dash.py        punctuation-dash rewriting at send time
   cli.py            entry point
 evals/ tests/ data/ docs/
+skills/gated-outreach-agent/SKILL.md   run it as an agent skill
 ```
+
+## Use it as an agent skill
+
+`skills/gated-outreach-agent/SKILL.md` lets a coding agent (Claude Code or any tool that reads
+Agent Skills) operate the pipeline: scout, run, review, resume and replies, with hard rules that it
+never sends live without the operator's say-so and never edits the guard to pass a draft. For Claude
+Code, copy or symlink the folder into `.claude/skills/` (project) or `~/.claude/skills/` (personal).
 
 ## Compliance
 
@@ -191,3 +212,4 @@ This tool sends unsolicited commercial email. **You are responsible for using it
 ## Origin and licence
 
 Extracted from a private outreach agent built at Tunelo (Pty) Ltd. MIT licensed, see `LICENSE`.
+Questions or security reports: stephan@tunelo.co.za.

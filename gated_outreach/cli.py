@@ -1,6 +1,7 @@
 """Command line entry point.
 
   python -m gated_outreach scout                 find and score businesses
+  python -m gated_outreach scout --places-file data/sample_leads.json   the same, from a file
   python -m gated_outreach run                   scout, draft, pause for review (sends nothing)
   python -m gated_outreach review RUN_ID         decide each draft (the gate, or --interactive)
   python -m gated_outreach resume RUN_ID|latest  send the approved drafts
@@ -20,7 +21,7 @@ from dotenv import load_dotenv
 from . import tracker
 from .campaigns import get_campaign
 from .model import AnthropicModel
-from .pipeline import build_deps, scout_and_score
+from .pipeline import build_deps, load_places_file, scout_and_score
 from .replies import classify_reply, fetch_imap_replies, model_classifier, process_replies
 from .runner import (default_run_id, latest_reviewed_run, resume_guard, resume_run, review_run, start_guard,
                      start_run)
@@ -56,7 +57,8 @@ def ingest_replies(live: bool, *, since_days: int = 14) -> dict:
 
 def cmd_scout(args) -> int:
     campaign, _, _, _, sync = _setup(args)
-    scout_and_score(campaign)
+    places = load_places_file(args.places_file) if args.places_file else None
+    scout_and_score(campaign, places=places)
     sync.push()
     tracker.print_summary()
     return 0
@@ -145,7 +147,10 @@ def main(argv=None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--campaign", help="campaign key (default: OUTREACH_CAMPAIGN or 'studio')")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("scout").set_defaults(fn=cmd_scout)
+    p = sub.add_parser("scout")
+    p.add_argument("--places-file", help="score leads from a JSON file instead of Google Places "
+                                         "(try data/sample_leads.json)")
+    p.set_defaults(fn=cmd_scout)
     p = sub.add_parser("run")
     p.add_argument("--limit", type=int, default=int(os.environ.get("OUTREACH_WEEKLY_LIMIT", "25")))
     p.add_argument("--run-id")

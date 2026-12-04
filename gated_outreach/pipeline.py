@@ -1,5 +1,7 @@
 """Pipeline glue: scout and score, pick candidates, draft, and wire the graph's Deps."""
+import json
 from datetime import datetime
+from pathlib import Path
 from typing import Callable, Optional
 
 from . import guard as guard_mod
@@ -13,6 +15,19 @@ from .scout import run_scout
 from .send_graph import Deps
 from .sender import make_send
 from .writer import generate_email
+
+
+def load_places_file(path) -> list:
+    """Places-shaped records from a JSON file, for scouting without Google (the shipped
+    data/sample_leads.json, or your own export). Each needs an id and a displayName.text."""
+    places = json.loads(Path(path).read_text())
+    if not isinstance(places, list):
+        raise ValueError("a places file is a JSON list of records")
+    for i, p in enumerate(places):
+        name = p.get("displayName") if isinstance(p, dict) else None
+        if not (isinstance(p, dict) and p.get("id") and isinstance(name, dict) and name.get("text")):
+            raise ValueError(f"record {i} needs an id and a displayName.text")
+    return places
 
 
 def scout_and_score(campaign: Campaign, *, places=None) -> int:
